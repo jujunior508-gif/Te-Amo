@@ -1,44 +1,139 @@
-
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Uma pergunta ❤️</title>
+
+    <title>Pedido Especial ❤️</title>
 
     <style>
         * {
             box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
         body {
-            margin: 0;
             min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #ffe4ec, #fff7fa);
             display: flex;
             justify-content: center;
             align-items: center;
-            background: linear-gradient(135deg, #ffd6e5, #fff0f5);
-            font-family: Arial, sans-serif;
-            overflow: hidden;
+            overflow-x: hidden;
+            color: #333;
         }
 
-        .caixa {
-            width: 90%;
-            max-width: 430px;
-            padding: 45px 25px;
+        /* CORAÇÕES DE FUNDO */
+
+        .coracoes {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .coracao {
+            position: absolute;
+            bottom: -50px;
+            font-size: 22px;
+            opacity: 0.5;
+            animation: subir linear infinite;
+        }
+
+        @keyframes subir {
+            from {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 0.6;
+            }
+
+            to {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* CARTÃO */
+
+        .card {
+            position: relative;
+            z-index: 2;
+            width: 92%;
+            max-width: 520px;
+            background: rgba(255,255,255,0.96);
+            padding: 35px 28px;
+            border-radius: 28px;
             text-align: center;
-            background: white;
-            border-radius: 25px;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            animation: aparecer 0.8s ease;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .icone {
+            font-size: 55px;
+            margin-bottom: 15px;
         }
 
         h1 {
-            color: #ff4f81;
+            color: #e83e70;
             font-size: 30px;
-            margin-bottom: 35px;
+            margin-bottom: 12px;
         }
 
+        .subtitulo {
+            color: #777;
+            font-size: 16px;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        /* CAIXA DO PEDIDO */
+
+        .pedido {
+            background: #fff0f5;
+            border-radius: 20px;
+            padding: 22px;
+            margin-bottom: 25px;
+        }
+
+        .pedido h2 {
+            color: #d92f62;
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .pedido p {
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        .destaque {
+            color: #e83e70;
+            font-weight: bold;
+        }
+
+        /* BOTÕES */
+
         .botoes {
+            position: relative;
+            height: 80px;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -47,85 +142,256 @@
 
         button {
             border: none;
-            padding: 14px 28px;
-            border-radius: 12px;
-            font-size: 18px;
+            border-radius: 14px;
+            padding: 14px 25px;
+            font-size: 17px;
+            font-weight: bold;
             cursor: pointer;
-            transition: transform 0.2s;
+            transition: 0.2s;
         }
 
         #sim {
-            background: #ff4f81;
+            background: #e83e70;
             color: white;
+            box-shadow: 0 8px 20px rgba(232,62,112,0.3);
         }
 
         #sim:hover {
-            transform: scale(1.08);
+            transform: scale(1.07);
         }
 
         #nao {
-            background: #dddddd;
-            color: #333;
+            background: #ddd;
+            color: #444;
             position: relative;
         }
 
-        #mensagem {
+        /* MENSAGEM FINAL */
+
+        #final {
             display: none;
+            animation: aparecer 0.8s ease;
         }
 
-        #mensagem h2 {
-            color: #ff4f81;
+        #final .grande {
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+
+        #final h2 {
+            color: #e83e70;
             font-size: 28px;
+            margin-bottom: 15px;
         }
 
-        #mensagem p {
-            font-size: 18px;
+        #final p {
+            line-height: 1.7;
             color: #555;
+            font-size: 17px;
+        }
+
+        .assinatura {
+            margin-top: 22px;
+            font-weight: bold;
+            color: #d92f62;
+        }
+
+        /* CONFETES */
+
+        .confete {
+            position: fixed;
+            top: -20px;
+            font-size: 25px;
+            animation: cair 3s linear forwards;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        @keyframes cair {
+            to {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* CELULAR */
+
+        @media (max-width: 500px) {
+
+            .card {
+                padding: 28px 20px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .pedido h2 {
+                font-size: 20px;
+            }
+
+            .pedido p {
+                font-size: 15px;
+            }
+
+            button {
+                padding: 13px 20px;
+                font-size: 16px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <div class="caixa">
+    <!-- CORAÇÕES -->
 
-        <div id="pergunta">
-            <h1>Quer sair cmg amanhã?</h1>
-
-            <div class="botoes">
-                <button id="sim" onclick="aceitou()">SIM ❤️</button>
-                <button id="nao" onmouseover="fugir()">NÃO</button>
-            </div>
-        </div>
-
-        <div id="mensagem">
-            <h2>EU SABIA! ❤️</h2>
-            <p>Então amanhã é nosso encontro 😌</p>
-        </div>
-
+    <div class="coracoes">
+        <span class="coracao" style="left:5%; animation-duration:8s;">♥</span>
+        <span class="coracao" style="left:15%; animation-duration:11s;">♥</span>
+        <span class="coracao" style="left:28%; animation-duration:9s;">♥</span>
+        <span class="coracao" style="left:42%; animation-duration:13s;">♥</span>
+        <span class="coracao" style="left:57%; animation-duration:10s;">♥</span>
+        <span class="coracao" style="left:70%; animation-duration:12s;">♥</span>
+        <span class="coracao" style="left:84%; animation-duration:9s;">♥</span>
+        <span class="coracao" style="left:94%; animation-duration:14s;">♥</span>
     </div>
 
+    <!-- CARTÃO -->
+
+    <main class="card">
+
+        <section id="inicio">
+
+            <div class="icone">💌</div>
+
+            <h1>Pedido Especial</h1>
+
+            <p class="subtitulo">
+                Dona, preciso fazer uma pergunta muito importante...
+            </p>
+
+            <div class="pedido">
+
+                <h2>Posso sair com sua filha hoje? ❤️</h2>
+
+                <p>
+                    Prometo cuidar bem dela, respeitar o horário
+                    e trazer sua filha de volta direitinho.
+                    <br><br>
+                    Afinal, ela é uma pessoa
+                    <span class="destaque">muito especial para mim.</span>
+                </p>
+
+            </div>
+
+            <div class="botoes">
+
+                <button id="sim" onclick="aceitar()">
+                    Pode sim ❤️
+                </button>
+
+                <button id="nao" onmouseover="fugir()" onclick="fugir()">
+                    Não
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- FINAL -->
+
+        <section id="final">
+
+            <div class="grande">🥹❤️</div>
+
+            <h2>OBRIGADO, DONA!</h2>
+
+            <p>
+                Prometo aproveitar bastante o passeio,
+                respeitar sua confiança e cuidar muito bem
+                da sua filha.
+                <br><br>
+                Obrigado por deixar a gente sair hoje!
+            </p>
+
+            <div class="assinatura">
+                Com carinho ❤️
+            </div>
+
+        </section>
+
+    </main>
+
+
     <script>
+
+        /* BOTÃO NÃO FOGE */
+
         function fugir() {
+
             const botao = document.getElementById("nao");
 
             botao.style.position = "fixed";
 
-            const maxX = window.innerWidth - botao.offsetWidth - 10;
-            const maxY = window.innerHeight - botao.offsetHeight - 10;
+            const largura = window.innerWidth - botao.offsetWidth - 20;
+            const altura = window.innerHeight - botao.offsetHeight - 20;
 
-            const x = Math.random() * maxX;
-            const y = Math.random() * maxY;
+            const x = Math.max(10, Math.random() * largura);
+            const y = Math.max(10, Math.random() * altura);
 
             botao.style.left = x + "px";
             botao.style.top = y + "px";
         }
 
-        function aceitou() {
-            document.getElementById("pergunta").style.display = "none";
-            document.getElementById("mensagem").style.display = "block";
+
+        /* ACEITOU */
+
+        function aceitar() {
+
+            document.getElementById("inicio").style.display = "none";
+
+            document.getElementById("final").style.display = "block";
+
+            criarConfetes();
         }
+
+
+        /* CONFETES */
+
+        function criarConfetes() {
+
+            const simbolos = ["❤️", "💗", "✨", "🎉", "💕"];
+
+            for (let i = 0; i < 35; i++) {
+
+                const confete = document.createElement("div");
+
+                confete.classList.add("confete");
+
+                confete.innerHTML =
+                    simbolos[Math.floor(Math.random() * simbolos.length)];
+
+                confete.style.left =
+                    Math.random() * 100 + "vw";
+
+                confete.style.animationDuration =
+                    (2 + Math.random() * 2) + "s";
+
+                confete.style.animationDelay =
+                    Math.random() * 0.8 + "s";
+
+                document.body.appendChild(confete);
+
+                setTimeout(() => {
+                    confete.remove();
+                }, 4500);
+            }
+        }
+
     </script>
 
 </body>
 </html>
+```
